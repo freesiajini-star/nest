@@ -63,3 +63,7 @@ const nestBaseBind=bindViewActions;bindViewActions=function(){nestBaseBind();con
 // Home section routing is wrapped above; the app-level sum excludes marked internal transfers.
 
 render();
+window.NEST_MONEY = Object.freeze({
+  getAccounts: () => fundAccounts,
+  getBills: () => recurringBills,
+});

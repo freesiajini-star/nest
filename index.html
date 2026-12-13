@@ -40,7 +40,7 @@
       <header class="topbar">
         <button class="mobile-menu" id="menuToggle" aria-label="메뉴 열기">☰</button>
         <div class="breadcrumbs"><span>재무</span><span class="crumb-slash">/</span><strong id="breadcrumbCurrent">전체</strong></div>
-        <div class="topbar-actions"><span class="last-updated"><i></i>마지막 갱신 · 10월 28일</span><button class="icon-button" aria-label="알림">♧</button><div class="top-avatar">N</div></div>
+        <div class="topbar-actions"><span id="firebaseStatus" class="firebase-status" role="status">이 기기에 저장 중</span><button class="button secondary firebase-auth-button" id="firebaseAuthButton" type="button">Google 로그인</button><button class="button secondary firebase-cloud-button" id="firebaseBackupButton" type="button" hidden>클라우드 백업</button><button class="button secondary firebase-cloud-button" id="firebaseRestoreButton" type="button" hidden>클라우드 복원</button><span class="last-updated"><i></i>마지막 갱신 · 10월 28일</span><button class="icon-button" aria-label="알림">♧</button><div class="top-avatar">N</div></div>
       </header>
 
       <div class="page-wrap">
@@ -109,5 +109,6 @@
   <script src="./tesseract/tesseract.min.js"></script>
   <script src="./app.js"></script>
   <script src="./money-tools.js"></script>
+  <script type="module" src="./firebase-connect.js"></script>
 </body>
 </html>

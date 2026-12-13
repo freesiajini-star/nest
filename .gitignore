@@ -2,5 +2,6 @@
 .env.*
 !.env.example
 .firebase/
+node_modules/
 firestore-debug.log
 ui-debug.log

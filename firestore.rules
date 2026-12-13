@@ -1,5 +1,20 @@
 rules_version = '2';
 
+// Assumed data model (all paths below are scoped to one household):
+// households/{id}: name, createdBy, createdAt, updatedAt.
+// members/{uid}: personId, role, status, createdAt, updatedAt.
+// people: label, kind, active, createdAt, updatedAt.
+// categories: name, domain, direction, parentId, active, createdAt, updatedAt.
+// classificationRules: pattern, domain, ownerId, categoryId, priority, active, timestamps.
+// transactions: date, merchant, optional description, amount, direction, domain, ownerId,
+//   categoryId, currency, sourceType, optional sourceImportId/sourceRowRef, timestamps.
+// assetSnapshots: asOfDate, ownerId, assetType, name, value, isLiability, currency,
+//   optional notes, timestamps. Each document is one asset at one snapshot date.
+// imports: sourceType, status, rowCount, timestamps, optional summary; no raw bank rows.
+// syncSnapshots/{snapshotId}: format, chunkCount, byteLength, createdBy, createdAt, complete.
+// syncSnapshots/{snapshotId}/chunks/{chunkId}: snapshotId, chunkIndex, base64 payload, createdAt.
+// Sync snapshots contain a user initiated NEST backup; rules enforce active household membership.
+
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() {
@@ -91,6 +106,35 @@ service cloud.firestore {
         && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000))
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
+    }
+
+    function validSyncManifest(data) {
+      return data.keys().hasAll(['format', 'chunkCount', 'byteLength', 'createdBy', 'createdAt', 'complete'])
+        && data.keys().hasOnly(['format', 'chunkCount', 'byteLength', 'createdBy', 'createdAt', 'complete'])
+        && data.format == 'nest-data-v1'
+        && data.chunkCount is int
+        && data.chunkCount >= 1
+        && data.chunkCount <= 64
+        && data.byteLength is int
+        && data.byteLength > 0
+        && data.byteLength <= 26214400
+        && data.createdBy == request.auth.uid
+        && data.createdAt is timestamp
+        && data.complete == true;
+    }
+
+    function validSyncChunk(snapshotId, data) {
+      return data.keys().hasAll(['snapshotId', 'chunkIndex', 'payload', 'createdAt'])
+        && data.keys().hasOnly(['snapshotId', 'chunkIndex', 'payload', 'createdAt'])
+        && data.snapshotId == snapshotId
+        && data.chunkIndex is int
+        && data.chunkIndex >= 0
+        && data.chunkIndex < 64
+        && data.payload is string
+        && data.payload.size() > 0
+        && data.payload.size() <= 610000
+        && data.payload.matches('^[A-Za-z0-9+/]*={0,2}$')
+        && data.createdAt is timestamp;
     }
 
     match /households/{householdId} {
@@ -233,6 +277,19 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['sourceType', 'status', 'rowCount', 'createdAt', 'updatedAt', 'summary'])
           && request.resource.data.createdAt == resource.data.createdAt;
         allow delete: if isAdmin(householdId);
+      }
+
+      match /syncSnapshots/{snapshotId} {
+        allow read: if isMember(householdId);
+        allow create: if canEdit(householdId) && validSyncManifest(request.resource.data);
+        allow update: if false;
+        allow delete: if isAdmin(householdId);
+
+        match /chunks/{chunkId} {
+          allow read: if isMember(householdId);
+          allow create: if canEdit(householdId) && validSyncChunk(snapshotId, request.resource.data);
+          allow update, delete: if false;
+        }
       }
     }
 

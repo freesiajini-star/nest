@@ -159,3 +159,34 @@ document.getElementById('viewContent').addEventListener('change',e=>{if(e.target
 let editingTransactionIndex=null;
 document.getElementById('viewContent').addEventListener('click',e=>{const edit=e.target.closest('[data-tx-edit]'),del=e.target.closest('[data-tx-delete]');if(edit){editingTransactionIndex=Number(edit.dataset.txEdit);const t=transactions[editingTransactionIndex];if(!t)return;if(t.fundMovementId||t.fundAccountId||t.internalTransfer){alert('현금·상품권 잔액과 연결된 거래입니다. 먼저 현금·상품권 화면에서 연결을 해제하거나 잔액 이동을 취소해 주세요.');return}document.getElementById('txEditDate').value=t.date;document.getElementById('txEditMerchant').value=t.merchant;document.getElementById('txEditDomain').value=t.domain;document.getElementById('txEditOwner').value=t.owner;document.getElementById('txEditCategory').value=t.category;document.getElementById('txEditDirection').value=t.direction;document.getElementById('txEditAmount').value=t.amount;document.getElementById('transactionEditDialog').showModal()}if(del){const idx=Number(del.dataset.txDelete);if(transactions[idx]?.fundMovementId||transactions[idx]?.fundAccountId||transactions[idx]?.internalTransfer){alert('현금·상품권 잔액과 연결된 거래입니다. 잔액 이동 화면에서 연결된 항목을 취소해 주세요.');return}if(transactions[idx]&&window.confirm('이 거래를 현재 브라우저 저장소에서 삭제할까요?')){transactions.splice(idx,1);render()}}});
 document.getElementById('transactionEditForm').addEventListener('submit',e=>{e.preventDefault();const t=transactions[editingTransactionIndex];if(!t||t.fundMovementId||t.fundAccountId||t.internalTransfer)return;const amount=Number(document.getElementById('txEditAmount').value);if(!Number.isSafeInteger(amount)||amount<0)return;Object.assign(t,{date:document.getElementById('txEditDate').value,merchant:document.getElementById('txEditMerchant').value.trim(),domain:document.getElementById('txEditDomain').value,owner:document.getElementById('txEditOwner').value,category:document.getElementById('txEditCategory').value.trim(),direction:document.getElementById('txEditDirection').value,amount});document.getElementById('transactionEditDialog').close();editingTransactionIndex=null;render()});render();
+window.NEST_APP = Object.freeze({
+  exportBackup: () => ({
+    format: 'nest-data-v1', transactions, assetSnapshots, contractRecords, clinicPurchases,
+    fundAccounts: window.NEST_MONEY?.getAccounts() || [],
+    recurringBills: window.NEST_MONEY?.getBills() || [],
+    classificationRules, customCategories, owners,
+    preferences: { month: monthString(), financePeriod: state.financePeriod, assetAsOf: state.assetAsOf }
+  }),
+  restoreBackup: async (data) => {
+    const input = document.getElementById('dataBackupFile');
+    if (!input?.onchange) throw new Error('백업 복원 입력란을 찾지 못했습니다.');
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([JSON.stringify(data)], 'nest-cloud-backup.json', { type: 'application/json' }));
+    input.files = transfer.files;
+    const nativeConfirm = window.confirm;
+    let accepted = false;
+    window.confirm = (message) => {
+      if (String(message).includes('현재 화면의 데이터를 백업 내용으로 교체')) {
+        accepted = nativeConfirm.call(window, message);
+        return accepted;
+      }
+      return nativeConfirm.call(window, message);
+    };
+    try {
+      await input.onchange();
+      return accepted;
+    } finally {
+      window.confirm = nativeConfirm;
+    }
+  }
+});
