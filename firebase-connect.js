@@ -1,4 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js";
 import {
   GoogleAuthProvider,
   browserLocalPersistence,
@@ -21,10 +22,14 @@ import {
   setDoc,
   writeBatch,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { firebaseConfig } from "./firebase-config.js";
+import { firebaseAppCheckSiteKey, firebaseConfig } from "./firebase-config.js";
 import { BACKUP_KDF_ITERATIONS, decryptBackupBytes, encryptBackupBytes } from "./backup-crypto.js";
 
 const app = initializeApp(firebaseConfig);
+const appCheck = initializeAppCheck(app, {
+  provider: new ReCaptchaEnterpriseProvider(firebaseAppCheckSiteKey),
+  isTokenAutoRefreshEnabled: true,
+});
 const auth = getAuth(app);
 const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
@@ -38,7 +43,7 @@ const maxBackupBytes = 25 * 1024 * 1024;
 const chunkBytes = 450_000;
 const maxChunks = 64;
 
-window.NEST_FIREBASE = Object.freeze({ app, auth, db });
+window.NEST_FIREBASE = Object.freeze({ app, appCheck, auth, db });
 
 function showStatus(message, state = "local") {
   if (!status) return;

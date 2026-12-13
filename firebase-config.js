@@ -8,3 +8,6 @@ export const firebaseConfig = Object.freeze({
   messagingSenderId: "588796407921",
   appId: "1:588796407921:web:2a2056f1aaa015a7de2bd0"
 });
+
+// Public reCAPTCHA Enterprise site key for Firebase App Check.
+export const firebaseAppCheckSiteKey = "6LeZWkYuAAAAANz6Nk8crxr5_2-n7sxqJcZTtrgT";

@@ -6,7 +6,7 @@
 Windows PowerShell에서 `start-preview.ps1`을 실행하고 표시되는 localhost 주소를 여세요. OCR은 file:// 미리보기에서는 브라우저 보안 제한으로 작동하지 않으므로 localhost 또는 HTTPS에서 실행해야 합니다. 이미지 OCR은 브라우저 안에서 처리하도록 구성되어 있습니다.
 
 ## Firebase 구성
-Firebase 프로젝트 `nest-68983`과 웹 앱 `nest`가 등록되어 있습니다. `.firebaserc`, `firebase-config.js`, `firebase.json`은 해당 프로젝트를 가리킵니다. 기본 Firestore 데이터베이스는 Standard 에디션이며 `asia-northeast3` 리전에 있습니다.
+Firebase 프로젝트 `nest-68983`과 웹 앱 `nest`가 등록되어 있습니다. `.firebaserc`, `firebase-config.js`, `firebase.json`은 해당 프로젝트를 가리킵니다. 기본 Firestore 데이터베이스는 Standard 에디션이며 `asia-northeast3` 리전에 있습니다. 웹 클라이언트는 reCAPTCHA Enterprise App Check를 초기화하지만 Firebase Console의 앱 등록과 enforcement 설정은 별도입니다.
 
 Google 로그인 후 **암호화 백업**을 직접 누르면 암호를 설정하고, NEST 백업을 브라우저에서 AES-GCM으로 암호화한 뒤 Firestore에 업로드합니다. 암호는 저장하거나 업로드하지 않습니다. 잊으면 복구할 수 없으므로 안전하게 보관하세요. **백업 복원**은 같은 암호가 필요하며, 기존 브라우저 데이터를 바꾸기 전에 확인창이 표시됩니다. **클라우드 삭제**는 저장된 암호화 백업 전체를 영구 삭제합니다. 자동 동기화는 아직 없으며, 두 PC에서 쓰려면 변경한 쪽에서 백업하고 다른 쪽에서 복원해야 합니다.
 

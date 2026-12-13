@@ -15,6 +15,7 @@ Firebase 프로젝트 `nest-68983`의 웹 앱 `nest`에 연결되어 있다. 브
 - 이 기기의 거래·자산·가족 구성·분류·현금·고정비 항목은 별도 vault로 분리해 AES-GCM-256으로 브라우저에서 암호화한다. PBKDF2-SHA256 600,000회로 키를 만들고, 키와 평문을 localStorage에 기록하지 않는다. 화면 잠금·로그아웃·유휴 잠금은 앱 런타임을 새로고침해 평문 메모리를 비운다.
 - 암호를 잊으면 로컬 vault를 복구할 수 없다. 복구용으로 별도 암호화 클라우드 백업을 유지하고 암호를 안전하게 보관한다.
 - Storage는 기본 거부 상태다. 파일의 브라우저 미리보기만 구현되어 있고 업로드 경로는 없다.
+- 웹 클라이언트는 reCAPTCHA Enterprise App Check를 Firebase Auth/Firestore 초기화 전에 시작한다. Firebase Console에서 웹 앱 등록이 완료되어야 토큰이 발급된다. 서비스 enforcement는 정상 토큰과 사용량을 확인한 뒤 별도로 켠다.
 
 ## 경로와 문서
 
@@ -47,7 +48,7 @@ Cloud Firestore Security Rules는 쿼리 결과에서 권한 없는 문서만 �
 ## 남은 보안·기능 작업
 
 - Google 로그인 제공자와 Firebase 승인 도메인 설정
-- App Check 활성화 및 실제 트래픽 제한 정책
+- Firebase Console에 웹 앱 App Check 등록 및 Firestore/Auth 트래픽 enforcement
 - App Check가 켜지기 전에는 공개 미리보기로 실제 금융자료를 운영하지 않는다.
 - 가족 초대 절차와 member 문서의 관리 UI
 - 자동 동기화 및 가족 초대 절차
