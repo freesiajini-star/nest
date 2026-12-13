@@ -9,7 +9,6 @@
   if (!appShell || !overlay || !form || !passwordInput || !lockButton) return;
 
   const iterations = 310_000;
-  const minimumLength = 12;
   const idleLimit = 5 * 60 * 1000;
   let locked = false;
   let idleTimer;
@@ -66,18 +65,12 @@
       return;
     }
     if (!settings()) {
-      const first = prompt(`화면 잠금 암호를 만드세요. ${minimumLength}자 이상이어야 합니다.`);
-      if (first === null) return;
-      if (first.length < minimumLength || first.length > 256) {
-        alert(`잠금 암호는 ${minimumLength}~256자로 입력해 주세요.`);
+      if (!window.NEST_REQUEST_PASSPHRASE) {
+        alert("보안 암호 입력창을 불러오지 못했습니다. 페이지를 새로고침해 주세요.");
         return;
       }
-      const second = prompt("화면 잠금 암호를 다시 입력해 주세요.");
-      if (second === null) return;
-      if (first !== second) {
-        alert("암호가 일치하지 않습니다.");
-        return;
-      }
+      const first = await window.NEST_REQUEST_PASSPHRASE("기기 잠금 설정");
+      if (!first) return;
       const salt = crypto.getRandomValues(new Uint8Array(16));
       const verifier = await verifierFor(first, salt);
       localStorage.setItem(settingsKey, JSON.stringify({ iterations, salt: toBase64(salt), verifier: toBase64(verifier) }));

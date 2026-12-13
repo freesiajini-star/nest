@@ -106,23 +106,68 @@ function base64ToBytes(base64) {
 }
 
 function requestPassphrase(action) {
-  const passphrase = window.prompt(`${action} 암호를 입력하세요. 12자 이상으로 정하고 안전한 곳에 보관하세요. 암호를 잊으면 백업을 복구할 수 없습니다.`);
-  if (passphrase === null) return null;
-  if (passphrase.length < 12 || passphrase.length > 256) throw new Error("암호는 12~256자로 입력해 주세요.");
-  if (action === "백업") {
-    const repeated = window.prompt("백업 암호를 한 번 더 입력해 주세요.");
-    if (repeated === null) return null;
-    if (passphrase !== repeated) throw new Error("두 암호가 일치하지 않습니다. 다시 시도해 주세요.");
-  }
-  return passphrase;
+  const dialog = document.getElementById("backupPassphraseDialog");
+  const form = document.getElementById("backupPassphraseForm");
+  const first = document.getElementById("backupPassphrase");
+  const second = document.getElementById("backupPassphraseConfirm");
+  const secondLabel = document.getElementById("backupPassphraseConfirmLabel");
+  const error = document.getElementById("backupPassphraseError");
+  const submit = document.getElementById("backupPassphraseSubmit");
+  if (!dialog || !form || !first || !second || !error) throw new Error("암호 입력창을 불러오지 못했습니다.");
+  const isCreation = action !== "복원";
+  document.getElementById("backupPassphraseTitle").textContent = `${action} 암호`;
+  document.getElementById("backupPassphraseHelp").textContent = isCreation
+    ? "12자 이상 암호를 두 번 입력하세요. 잊으면 이 백업은 복원할 수 없습니다."
+    : "백업할 때 설정한 암호를 입력하세요. 암호는 저장되거나 전송되지 않습니다.";
+  second.hidden = !isCreation;
+  secondLabel.hidden = !isCreation;
+  second.required = isCreation;
+  first.autocomplete = isCreation ? "new-password" : "current-password";
+  submit.textContent = action === "백업" ? "암호화 후 백업" : action === "기기 잠금 설정" ? "암호 저장 후 잠금" : "복원 계속";
+  first.value = "";
+  second.value = "";
+  error.textContent = "";
+  return new Promise((resolve) => {
+    let result = null;
+    const close = () => {
+      form.removeEventListener("submit", onSubmit);
+      document.getElementById("backupPassphraseCancel").removeEventListener("click", onCancel);
+      dialog.removeEventListener("close", onClose);
+      resolve(result);
+    };
+    const onClose = () => close();
+    const onCancel = () => dialog.close("cancel");
+    const onSubmit = (event) => {
+      event.preventDefault();
+      if (first.value.length < 12 || first.value.length > 256) {
+        error.textContent = "암호는 12~256자로 입력해 주세요.";
+        first.focus();
+        return;
+      }
+      if (isCreation && first.value !== second.value) {
+        error.textContent = "두 암호가 일치하지 않습니다.";
+        second.focus();
+        second.select();
+        return;
+      }
+      result = first.value;
+      dialog.close("success");
+    };
+    form.addEventListener("submit", onSubmit);
+    document.getElementById("backupPassphraseCancel").addEventListener("click", onCancel);
+    dialog.addEventListener("close", onClose);
+    dialog.showModal();
+    first.focus();
+  });
 }
+window.NEST_REQUEST_PASSPHRASE = requestPassphrase;
 
 async function uploadCloudBackup() {
   const user = auth.currentUser;
   if (!user || !window.NEST_APP?.exportBackup) throw new Error("먼저 Google 로그인을 해 주세요.");
   if (!window.confirm("이 브라우저의 NEST 백업 전체를 암호화한 뒤 Firebase에 업로드할까요? 거래, 자산·부채, 보험·연금, 현금·상품권, 고정비, 분류 규칙이 포함됩니다. 원본 금융 파일과 캡처 이미지는 포함되지 않습니다.")) return;
 
-  const passphrase = requestPassphrase("백업");
+  const passphrase = await requestPassphrase("백업");
   if (!passphrase) return;
   const backup = window.NEST_APP.exportBackup();
   const plainBytes = new TextEncoder().encode(JSON.stringify(backup));
@@ -195,7 +240,7 @@ async function restoreLatestBackup() {
     offset += part.length;
   }
   if (restoredBytes.length !== metadata.byteLength) throw new Error("백업 크기 검증에 실패했습니다.");
-  const passphrase = requestPassphrase("복원");
+  const passphrase = await requestPassphrase("복원");
   if (!passphrase) return;
   let plainBytes;
   try {
