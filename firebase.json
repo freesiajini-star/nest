@@ -12,7 +12,15 @@
       "firebase.json",
       ".firebaserc",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "**/*.md",
+      "**/*.rules",
+      "**/package.json",
+      "**/package-lock.json",
+      "**/tests/**",
+      "**/start-preview.ps1",
+      "**/firestore-debug.log",
+      "**/ui-debug.log"
     ]
   }
 }
