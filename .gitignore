@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+.firebase/
+firestore-debug.log
+ui-debug.log

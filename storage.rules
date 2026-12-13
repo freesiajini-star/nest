@@ -1,0 +1,10 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // 금융 원본 파일을 저장하지 않는 현재 설계에서는 모든 Storage 접근을 차단합니다.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
