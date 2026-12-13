@@ -113,11 +113,21 @@
       <button class="button primary" type="submit">잠금 해제</button><span id="deviceLockError" role="status"></span>
     </form>
   </section>
+  <dialog id="backupPassphraseDialog" class="import-dialog backup-passphrase-dialog" aria-labelledby="backupPassphraseTitle">
+    <form id="backupPassphraseForm">
+      <div class="eyebrow">PRIVATE BACKUP</div><h2 id="backupPassphraseTitle">백업 암호</h2>
+      <p id="backupPassphraseHelp">12자 이상 암호를 입력하세요. 암호를 잊으면 백업을 복원할 수 없습니다.</p>
+      <label for="backupPassphrase">암호</label><input id="backupPassphrase" type="password" autocomplete="new-password" minlength="12" maxlength="256" required>
+      <label id="backupPassphraseConfirmLabel" for="backupPassphraseConfirm">암호 확인</label><input id="backupPassphraseConfirm" type="password" autocomplete="new-password" minlength="12" maxlength="256">
+      <span id="backupPassphraseError" role="status"></span>
+      <div class="filter-actions"><button class="button secondary" id="backupPassphraseCancel" type="button">취소</button><button class="button primary" id="backupPassphraseSubmit" type="submit">계속</button></div>
+    </form>
+  </dialog>
   <script src="./jszip.min.js"></script>
   <script src="./tesseract/tesseract.min.js"></script>
   <script src="./app.js"></script>
   <script src="./money-tools.js"></script>
-  <script src="./device-lock.js"></script>
-  <script type="module" src="./firebase-connect.js"></script>
+  <script src="./device-lock.js?v=20261213-security2"></script>
+  <script type="module" src="./firebase-connect.js?v=20261213-security2"></script>
 </body>
 </html>
