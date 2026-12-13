@@ -48,8 +48,8 @@ Cloud Firestore Security Rules는 쿼리 결과에서 권한 없는 문서만 �
 ## 남은 보안·기능 작업
 
 - Google 로그인 제공자와 Firebase 승인 도메인 설정
-- Firebase Console에 웹 앱 App Check 등록 및 Firestore/Auth 트래픽 enforcement
-- App Check가 켜지기 전에는 공개 미리보기로 실제 금융자료를 운영하지 않는다.
+- 미리보기에서 App Check 토큰 발급을 확인했다. 운영 적용 전에는 키에 운영 도메인 추가, App Check 클라이언트의 운영 배포, 실제 요청 지표 검토, 서비스별 enforcement를 순서대로 진행한다.
+- Enforcement가 켜지기 전에는 공개 미리보기로 실제 금융자료를 운영하지 않는다.
 - 가족 초대 절차와 member 문서의 관리 UI
 - 자동 동기화 및 가족 초대 절차
 - 2인 이상 가족 초대와 권한 흐름 구현 및 테스트
