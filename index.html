@@ -39,7 +39,7 @@
         </div>
       </nav>
       <div class="sidebar-bottom">
-        <div class="demo-note"><span class="demo-dot"></span><span>가상 데이터 미리보기</span></div>
+        <div class="demo-note"><span class="demo-dot"></span><span>실제 자료 입력 대기</span></div>
         <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>설정</button>
         <div class="profile"><div class="avatar">N</div><div><strong>우리 가족</strong><small>개인 워크스페이스</small></div><span class="more">···</span></div>
       </div>
@@ -49,7 +49,7 @@
       <header class="topbar">
         <button class="mobile-menu" id="menuToggle" aria-label="메뉴 열기">☰</button>
         <div class="breadcrumbs"><span>재무</span><span class="crumb-slash">/</span><strong id="breadcrumbCurrent">전체</strong></div>
-        <div class="topbar-actions"><span id="firebaseStatus" class="firebase-status" role="status">이 기기에 저장 중</span><button class="button secondary firebase-auth-button" id="firebaseAuthButton" type="button">Google 로그인</button><button class="button secondary firebase-cloud-button" id="firebaseBackupButton" type="button" hidden>암호화 백업</button><button class="button secondary firebase-cloud-button" id="firebaseRestoreButton" type="button" hidden>백업 복원</button><button class="button secondary firebase-cloud-button" id="firebaseDeleteButton" type="button" hidden>클라우드 삭제</button><button class="button secondary firebase-cloud-button" id="deviceLockButton" type="button">화면 잠금</button><span class="last-updated"><i></i>마지막 갱신 · 10월 28일</span><button class="icon-button" aria-label="알림">♧</button><div class="top-avatar">N</div></div>
+        <div class="topbar-actions"><span id="firebaseStatus" class="firebase-status" role="status">이 기기에 저장 중</span><button class="button secondary firebase-auth-button" id="firebaseAuthButton" type="button">Google 로그인</button><button class="button secondary firebase-cloud-button" id="firebaseBackupButton" type="button" hidden>암호화 백업</button><button class="button secondary firebase-cloud-button" id="firebaseRestoreButton" type="button" hidden>백업 복원</button><button class="button secondary firebase-cloud-button" id="firebaseDeleteButton" type="button" hidden>클라우드 삭제</button><button class="button secondary firebase-cloud-button" id="deviceLockButton" type="button">화면 잠금</button><span class="last-updated"><i></i>현재 기기에서 저장</span><button class="icon-button" aria-label="알림">♧</button><div class="top-avatar">N</div></div>
       </header>
 
       <div class="page-wrap">
@@ -67,7 +67,7 @@
         </section>
 
         <div id="viewContent"></div>
-        <footer class="page-footer"><span>가상 데이터로 구성된 화면 미리보기입니다.</span><span>NEST · 재무는 차분하게</span></footer>
+        <footer class="page-footer"><span>실제 금융 자료는 파일을 선택해 이 브라우저에서 가져오세요.</span><span>NEST · 재무는 차분하게</span></footer>
       </div>
     </main>
   </div>
@@ -77,7 +77,7 @@
     <div class="dialog-icon">⇧</div><div class="eyebrow">TRANSACTION IMPORT</div><h2>거래 파일 가져오기</h2>
     <p>거래는 이 기기의 브라우저 저장소에 보관됩니다. 계정 동기화나 서버 업로드는 하지 않으며, 브라우저 데이터 삭제 전 전체 백업을 내려받아 주세요.</p>
     <label class="upload-zone"><input type="file" accept=".xlsx,.csv" id="fileInput"><span class="upload-symbol">＋</span><strong id="uploadTitle">파일 선택</strong><small>.xlsx 또는 UTF-8 / 한국어 CSV</small></label>
-    <div class="dialog-footnote"><span>ⓘ</span> 레거시 .xls는 지원하지 않습니다. 실제 금융 자료 대신 가린 샘플을 사용하세요.</div>
+    <div class="dialog-footnote"><span>ⓘ</span> 레거시 .xls는 지원하지 않습니다. 파일은 브라우저 안에서 읽고, 가져오기 전 미리보기에서 내용을 확인하세요.</div>
     <div id="importError" class="import-error" hidden></div>
     <section id="importPreview" class="import-preview" hidden>
       <div class="import-preview-heading"><strong id="previewFileName"></strong><span id="previewRowCount"></span></div>
