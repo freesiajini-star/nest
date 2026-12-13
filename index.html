@@ -83,13 +83,14 @@
       <div class="import-preview-heading"><strong id="previewFileName"></strong><span id="previewRowCount"></span></div>
       <div class="import-selectors"><label>시트<select id="sheetSelect"></select></label><label>열 제목 행<select id="headerSelect"></select></label></div>
       <div class="mapping-grid" id="mappingGrid"></div>
+      <section class="owner-mapping-panel" id="ownerMappingPanel" hidden><strong>엑셀 소유자 표기를 NEST 가족 구성원에 연결</strong><p>뱅크샐러드에 표시된 예금주마다 해당 가족을 선택하세요. 연결하지 않은 행은 가져오지 않습니다.</p><div class="owner-mapping-grid" id="ownerMappingGrid"></div></section>
       <div id="directionMapping" class="direction-mapping" hidden><span>선택한 구분 값의 의미를 지정하세요.</span><label>수입 값<select id="incomeValueSelect"></select></label><label>지출 값<select id="expenseValueSelect"></select></label></div>
-      <div class="import-defaults"><label>미분류 거래 영역<select id="importDomain"><option value="">선택하세요</option><option>가정</option><option>병원</option></select></label><label>귀속 대상<select id="importOwner"><option>가족 공동</option><option>남편</option><option>나</option><option>첫째</option><option>둘째</option><option>병원</option></select></label><label>구분 열이 없을 때<select id="importDirection"><option value="">선택하세요</option><option value="income">수입</option><option value="expense">지출</option></select></label><label>미분류 카테고리<input id="importCategory" value="기타" maxlength="40"></label></div>
+      <div class="import-defaults"><label>미분류 거래 영역<select id="importDomain"><option value="">선택하세요</option><option>가정</option><option>병원</option></select></label><label>소유자 열이 비어 있을 때<select id="importOwner"><option>가족 공동</option><option>남편</option><option>나</option><option>첫째</option><option>둘째</option><option>병원</option></select></label><label>구분 열이 없을 때<select id="importDirection"><option value="">선택하세요</option><option value="income">수입</option><option value="expense">지출</option></select></label><label>미분류 카테고리<input id="importCategory" value="기타" maxlength="40"></label></div>
       <div class="preview-summary" id="previewSummary"></div>
       <div class="preview-table-wrap" id="previewTable"></div>
       <div class="validation-table-wrap" id="validationTable"></div>
-      <div class="import-commit-row"><button class="button primary" id="applyImport" type="button">확인된 거래를 현재 세션에 추가</button><button class="button secondary" id="undoImport" type="button" disabled>최근 반영 되돌리기</button><span id="importCommitResult" aria-live="polite"></span></div>
-      <p class="preview-disclaimer">세션에 추가한 거래는 이 탭을 닫거나 새로고침하면 사라집니다. 원본 파일과 거래는 서버로 보내지 않습니다.</p>
+      <div class="import-commit-row"><button class="button primary" id="applyImport" type="button">확인된 거래 저장</button><button class="button secondary" id="undoImport" type="button" disabled>최근 반영 되돌리기</button><span id="importCommitResult" aria-live="polite"></span></div>
+      <p class="preview-disclaimer">가져온 거래는 이 기기에 암호화해 저장됩니다. 원본 파일은 서버로 보내지 않습니다.</p>
     </section>
   </dialog>
   <dialog id="filterDialog" class="filter-dialog">

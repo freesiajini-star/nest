@@ -43,6 +43,7 @@
 .import-selectors label,.mapping-field{display:block;font-size:9px;color:#89938a}
 .import-selectors select,.mapping-field select{display:block;width:100%;margin-top:5px;border:1px solid var(--line);border-radius:6px;padding:8px;background:white;color:#37423a;font:inherit;font-size:10px}
 .mapping-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+.owner-mapping-panel{margin:12px 0;padding:12px;background:#f7f8f5;border:1px solid var(--line);border-radius:8px}.owner-mapping-panel>strong{font-size:11px;color:#37423a}.owner-mapping-panel>p{margin:5px 0 10px;font-size:10px;color:#7c867d}.owner-mapping-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.owner-mapping-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.8fr);gap:8px;align-items:center;font-size:10px;color:#4d594f}.owner-mapping-row>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.owner-mapping-row select{width:100%;border:1px solid var(--line);border-radius:6px;padding:7px;background:#fff;color:#3e4940;font:inherit}
 .preview-summary{font-size:10px;color:#667168;background:#f5f7f3;border-radius:7px;padding:9px 10px;margin:10px 0}
 .preview-table-wrap{max-height:270px;overflow:auto;border:1px solid var(--line);border-radius:8px}
 .preview-table{width:100%;border-collapse:collapse;font-size:9px;white-space:nowrap}
@@ -63,7 +64,7 @@
 .direction-mapping label{font-size:9px;color:#89938a}
 .direction-mapping select{display:block;width:100%;margin-top:5px;border:1px solid var(--line);border-radius:6px;padding:8px;background:white;color:#37423a;font:inherit;font-size:10px}
 .preview-disclaimer{font-size:9px;line-height:1.5;color:#9a8068;margin:11px 0 0}
-@media(max-width:700px){.mapping-grid{grid-template-columns:1fr 1fr}.import-dialog{padding:24px 18px}}
+@media(max-width:700px){.mapping-grid{grid-template-columns:1fr 1fr}.owner-mapping-grid{grid-template-columns:1fr}.import-dialog{padding:24px 18px}}
 .rules-layout{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:14px;margin-top:16px;align-items:start}
 .rules-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .rules-heading h2,.rule-help h3{font-size:12px;margin:0;font-weight:600}
