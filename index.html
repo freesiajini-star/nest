@@ -40,7 +40,7 @@
       <header class="topbar">
         <button class="mobile-menu" id="menuToggle" aria-label="메뉴 열기">☰</button>
         <div class="breadcrumbs"><span>재무</span><span class="crumb-slash">/</span><strong id="breadcrumbCurrent">전체</strong></div>
-        <div class="topbar-actions"><span id="firebaseStatus" class="firebase-status" role="status">이 기기에 저장 중</span><button class="button secondary firebase-auth-button" id="firebaseAuthButton" type="button">Google 로그인</button><button class="button secondary firebase-cloud-button" id="firebaseBackupButton" type="button" hidden>클라우드 백업</button><button class="button secondary firebase-cloud-button" id="firebaseRestoreButton" type="button" hidden>클라우드 복원</button><span class="last-updated"><i></i>마지막 갱신 · 10월 28일</span><button class="icon-button" aria-label="알림">♧</button><div class="top-avatar">N</div></div>
+        <div class="topbar-actions"><span id="firebaseStatus" class="firebase-status" role="status">이 기기에 저장 중</span><button class="button secondary firebase-auth-button" id="firebaseAuthButton" type="button">Google 로그인</button><button class="button secondary firebase-cloud-button" id="firebaseBackupButton" type="button" hidden>암호화 백업</button><button class="button secondary firebase-cloud-button" id="firebaseRestoreButton" type="button" hidden>백업 복원</button><button class="button secondary firebase-cloud-button" id="firebaseDeleteButton" type="button" hidden>클라우드 삭제</button><button class="button secondary firebase-cloud-button" id="deviceLockButton" type="button">화면 잠금</button><span class="last-updated"><i></i>마지막 갱신 · 10월 28일</span><button class="icon-button" aria-label="알림">♧</button><div class="top-avatar">N</div></div>
       </header>
 
       <div class="page-wrap">
@@ -105,10 +105,19 @@
       <div class="filter-actions"><button class="button primary" type="submit">변경 저장</button></div>
     </form>
   </dialog>
+  <section id="deviceLockOverlay" class="device-lock-overlay" role="dialog" aria-modal="true" aria-labelledby="deviceLockTitle" hidden>
+    <form id="deviceUnlockForm" class="device-lock-card">
+      <div class="brand-mark">n</div><div class="eyebrow">PRIVATE DEVICE</div><h1 id="deviceLockTitle">NEST 화면이 잠겼어요</h1>
+      <p>기기 잠금 암호를 입력해 계속하세요. 암호는 이 기기에 저장되지 않습니다.</p>
+      <label for="deviceLockPassword">잠금 암호</label><input id="deviceLockPassword" type="password" autocomplete="current-password" required>
+      <button class="button primary" type="submit">잠금 해제</button><span id="deviceLockError" role="status"></span>
+    </form>
+  </section>
   <script src="./jszip.min.js"></script>
   <script src="./tesseract/tesseract.min.js"></script>
   <script src="./app.js"></script>
   <script src="./money-tools.js"></script>
+  <script src="./device-lock.js"></script>
   <script type="module" src="./firebase-connect.js"></script>
 </body>
 </html>

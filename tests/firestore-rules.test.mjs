@@ -53,7 +53,12 @@ async function seedHousehold(roles = { owner: "owner", editor: "editor", viewer:
 
 function manifest(createdBy = "owner") {
   return {
-    format: "nest-data-v1",
+    format: "nest-encrypted-data-v1",
+    encryption: "AES-GCM-256",
+    kdf: "PBKDF2-SHA256",
+    kdfIterations: 600000,
+    salt: "AAAAAAAAAAAAAAAAAAAAAA==",
+    iv: "AAAAAAAAAAAAAAAA",
     chunkCount: 1,
     byteLength: 2,
     createdBy,
@@ -116,7 +121,19 @@ test("editors may create valid append-only snapshots, but cannot alter them", as
   await assertSucceeds(setDoc(chunkRef, chunk()));
   await assertFails(updateDoc(manifestRef, { byteLength: 999 }));
   await assertFails(updateDoc(chunkRef, { payload: "e30=" }));
+  await assertFails(deleteDoc(chunkRef));
   await assertFails(deleteDoc(manifestRef));
+});
+
+test("owners can permanently delete encrypted cloud backup chunks and manifests", async () => {
+  await seedHousehold();
+  const db = testEnv.authenticatedContext("owner").firestore();
+  const manifestRef = doc(db, "households/h1/syncSnapshots/s1");
+  const chunkRef = doc(db, "households/h1/syncSnapshots/s1/chunks/000");
+  await assertSucceeds(setDoc(manifestRef, manifest()));
+  await assertSucceeds(setDoc(chunkRef, chunk()));
+  await assertSucceeds(deleteDoc(chunkRef));
+  await assertSucceeds(deleteDoc(manifestRef));
 });
 
 test("invalid manifest fields, oversized payloads, and forged owner membership are denied", async () => {
@@ -124,6 +141,7 @@ test("invalid manifest fields, oversized payloads, and forged owner membership a
   const ownerDb = testEnv.authenticatedContext("owner").firestore();
   const attackerDb = testEnv.authenticatedContext("outsider").firestore();
   await assertFails(setDoc(doc(ownerDb, "households/h1/syncSnapshots/bad"), { ...manifest(), privateData: true }));
+  await assertFails(setDoc(doc(ownerDb, "households/h1/syncSnapshots/bad-salt"), { ...manifest(), salt: "short" }));
   await assertFails(setDoc(doc(ownerDb, "households/h1/syncSnapshots/s2/chunks/000"), {
     ...chunk("s2"), payload: "A".repeat(610001),
   }));

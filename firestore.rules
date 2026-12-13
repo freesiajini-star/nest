@@ -11,7 +11,7 @@ rules_version = '2';
 // assetSnapshots: asOfDate, ownerId, assetType, name, value, isLiability, currency,
 //   optional notes, timestamps. Each document is one asset at one snapshot date.
 // imports: sourceType, status, rowCount, timestamps, optional summary; no raw bank rows.
-// syncSnapshots/{snapshotId}: format, chunkCount, byteLength, createdBy, createdAt, complete.
+// syncSnapshots/{snapshotId}: encrypted format, KDF metadata, chunkCount, byteLength, createdBy, createdAt, complete.
 // syncSnapshots/{snapshotId}/chunks/{chunkId}: snapshotId, chunkIndex, base64 payload, createdAt.
 // Sync snapshots contain a user initiated NEST backup; rules enforce active household membership.
 
@@ -109,15 +109,28 @@ service cloud.firestore {
     }
 
     function validSyncManifest(data) {
-      return data.keys().hasAll(['format', 'chunkCount', 'byteLength', 'createdBy', 'createdAt', 'complete'])
-        && data.keys().hasOnly(['format', 'chunkCount', 'byteLength', 'createdBy', 'createdAt', 'complete'])
-        && data.format == 'nest-data-v1'
+      return data.keys().hasAll([
+          'format', 'encryption', 'kdf', 'kdfIterations', 'salt', 'iv',
+          'chunkCount', 'byteLength', 'createdBy', 'createdAt', 'complete'
+        ])
+        && data.keys().hasOnly([
+          'format', 'encryption', 'kdf', 'kdfIterations', 'salt', 'iv',
+          'chunkCount', 'byteLength', 'createdBy', 'createdAt', 'complete'
+        ])
+        && data.format == 'nest-encrypted-data-v1'
+        && data.encryption == 'AES-GCM-256'
+        && data.kdf == 'PBKDF2-SHA256'
+        && data.kdfIterations == 600000
+        && data.salt is string
+        && data.salt.matches('^[A-Za-z0-9+/]{22}==$')
+        && data.iv is string
+        && data.iv.matches('^[A-Za-z0-9+/]{16}$')
         && data.chunkCount is int
         && data.chunkCount >= 1
         && data.chunkCount <= 64
         && data.byteLength is int
         && data.byteLength > 0
-        && data.byteLength <= 26214400
+        && data.byteLength <= 26214416
         && data.createdBy == request.auth.uid
         && data.createdAt is timestamp
         && data.complete == true;
@@ -288,7 +301,8 @@ service cloud.firestore {
         match /chunks/{chunkId} {
           allow read: if isMember(householdId);
           allow create: if canEdit(householdId) && validSyncChunk(snapshotId, request.resource.data);
-          allow update, delete: if false;
+          allow update: if false;
+          allow delete: if isAdmin(householdId);
         }
       }
     }

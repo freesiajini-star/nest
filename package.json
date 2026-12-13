@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "npx -y firebase-tools@15.39.0 emulators:exec --project demo-nest-rules --only firestore \"node --test tests/*.test.mjs\"",
     "test:rules": "firebase emulators:exec --project demo-nest-rules --only firestore \"node --test tests/firestore-rules.test.mjs\""
   },
   "devDependencies": {

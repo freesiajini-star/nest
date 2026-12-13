@@ -10,7 +10,9 @@ Firebase 프로젝트 `nest-68983`의 웹 앱 `nest`에 연결되어 있다. 브
 - `ownerId`는 `people` 문서 ID 또는 예약값 `clinic`, `family_shared`, `unassigned`를 가리킨다.
 - 자산과 부채는 같은 스냅샷 문서 구조를 사용하되 `isLiability`로 구분한다. 날짜별 스냅샷을 더하지 않는다.
 - 가져오기 기록에는 묶음 요약만 저장한다. 원본 금융 파일과 캡처 이미지는 Firestore/Storage에 저장하지 않는다.
-- 사용자가 확인창에서 승인하면 NEST 백업 JSON을 크기 제한된 조각으로 Firestore에 저장한다. 스냅샷은 append-only이며 앱에서 최신 버전을 명시적으로 복원한다.
+- 사용자가 확인하고 12자 이상 암호를 두 번 입력하면 NEST 백업 JSON을 브라우저에서 PBKDF2-SHA256(600,000회)로 키를 만들고 AES-GCM-256으로 암호화한다. 암호와 키는 저장·전송하지 않는다. 같은 암호가 없으면 복원할 수 없다.
+- 암호문만 크기 제한된 조각으로 Firestore에 저장한다. owner/admin은 클라우드 백업과 조각 전체를 명시적으로 영구 삭제할 수 있다.
+- 화면 잠금은 암호 검증값만 저장해 화면을 가리는 편의 기능이다. 로컬 브라우저 데이터 자체는 암호화하지 않는다. Google 로그아웃 뒤에도 로컬 데이터는 남는다.
 - Storage는 기본 거부 상태다. 파일의 브라우저 미리보기만 구현되어 있고 업로드 경로는 없다.
 
 ## 경로와 문서
@@ -41,11 +43,12 @@ households/{householdId}
 
 Cloud Firestore Security Rules는 쿼리 결과에서 권한 없는 문서만 걸러내는 필터가 아니므로, 앱 쿼리는 household 경계를 따라야 한다. Admin/server SDK는 Firestore Rules를 우회하므로, 이후 서버 처리를 추가하면 Google Cloud IAM도 별도 점검해야 한다.
 
-## 미완료
+## 남은 보안·기능 작업
 
 - Google 로그인 제공자와 Firebase 승인 도메인 설정
-- syncSnapshots 포함 규칙 Emulator 테스트 및 인덱스 확인
+- App Check 활성화 및 실제 트래픽 제한 정책
+- 로컬 브라우저 데이터 암호화 검토
 - 가족 초대 절차와 member 문서의 관리 UI
 - 자동 동기화 및 가족 초대 절차
-- Firebase Hosting 배포
+- 2인 이상 가족 초대와 권한 흐름 구현 및 테스트
 - 실제 파일의 중복 판별에 사용할 원본 식별자 결정

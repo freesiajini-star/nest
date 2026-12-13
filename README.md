@@ -8,9 +8,11 @@ Windows PowerShell에서 `start-preview.ps1`을 실행하고 표시되는 localh
 ## Firebase 구성
 Firebase 프로젝트 `nest-68983`과 웹 앱 `nest`가 등록되어 있습니다. `.firebaserc`, `firebase-config.js`, `firebase.json`은 해당 프로젝트를 가리킵니다. 기본 Firestore 데이터베이스는 Standard 에디션이며 `asia-northeast3` 리전에 있습니다.
 
-Google 로그인 후 **클라우드 백업**을 직접 누르면 현재 화면의 NEST 백업을 Firestore에 업로드합니다. 업로드 전 확인창이 표시되고, 원본 금융 파일과 캡처 이미지는 제외됩니다. **클라우드 복원**은 최신 백업으로 현재 브라우저 데이터를 바꾸기 전에 다시 확인합니다. 자동 동기화는 아직 없으며, 두 PC에서 쓰려면 변경한 쪽에서 백업하고 다른 쪽에서 복원해야 합니다.
+Google 로그인 후 **암호화 백업**을 직접 누르면 암호를 설정하고, NEST 백업을 브라우저에서 AES-GCM으로 암호화한 뒤 Firestore에 업로드합니다. 암호는 저장하거나 업로드하지 않습니다. 잊으면 복구할 수 없으므로 안전하게 보관하세요. **백업 복원**은 같은 암호가 필요하며, 기존 브라우저 데이터를 바꾸기 전에 확인창이 표시됩니다. **클라우드 삭제**는 저장된 암호화 백업 전체를 영구 삭제합니다. 자동 동기화는 아직 없으며, 두 PC에서 쓰려면 변경한 쪽에서 백업하고 다른 쪽에서 복원해야 합니다.
 
-Firestore/Storage 보안 규칙과 데이터 경계는 `BACKEND-SETUP.md`, `firestore.rules`, `storage.rules`를 참고하세요. 규칙을 Emulator에서 검증한 뒤 배포해야 합니다. Firebase Hosting 설정은 준비했지만 아직 사이트를 배포하지 않았습니다.
+**화면 잠금**은 암호 설정 후 5분 미사용 시 잠깁니다. 이는 화면을 가리는 기능으로, 이 기기 브라우저 저장소의 데이터를 암호화하지 않습니다. 로컬 데이터는 현재 암호화 없이 브라우저에 남고, Google 로그아웃 후에도 이 브라우저의 로컬 데이터는 유지됩니다.
+
+Firestore/Storage 보안 규칙과 데이터 경계는 `BACKEND-SETUP.md`, `firestore.rules`, `storage.rules`를 참고하세요. Firestore 규칙은 Emulator 테스트 후 배포합니다. Hosting 미리보기 주소는 7일간 유지됩니다.
 
 ## 주의
 이 저장소는 공개 저장소입니다. 실제 금융 거래 내역, 캡처, 자격증명, 비밀 키를 올리지 마세요. 앱에 포함된 예시 데이터는 가상 예시입니다.
