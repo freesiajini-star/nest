@@ -8,7 +8,16 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="app-shell">
+  <section id="localVaultGate" class="local-vault-gate" role="dialog" aria-modal="true" aria-labelledby="localVaultTitle">
+    <form id="localVaultForm" class="device-lock-card">
+      <div class="brand-mark">n</div><div class="eyebrow">ON DEVICE ENCRYPTION</div><h1 id="localVaultTitle">이 기기의 NEST 데이터 암호화</h1>
+      <p id="localVaultHelp">12자 이상 암호를 설정하세요. 데이터는 이 기기에서 암호화되며, 암호를 잊으면 복원할 수 없습니다.</p>
+      <label for="localVaultPassword">기기 암호</label><input id="localVaultPassword" type="password" autocomplete="current-password" minlength="12" maxlength="256" required>
+      <label id="localVaultConfirmLabel" for="localVaultConfirm">암호 확인</label><input id="localVaultConfirm" type="password" autocomplete="new-password" minlength="12" maxlength="256" required>
+      <button class="button primary" id="localVaultSubmit" type="submit">암호화하고 시작</button><span id="localVaultError" role="status"></span>
+    </form>
+  </section>
+  <div class="app-shell" id="appShell" inert aria-hidden="true">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#overview" aria-label="NEST 홈">
         <span class="brand-mark">n</span><span>NEST</span>
@@ -105,14 +114,6 @@
       <div class="filter-actions"><button class="button primary" type="submit">변경 저장</button></div>
     </form>
   </dialog>
-  <section id="deviceLockOverlay" class="device-lock-overlay" role="dialog" aria-modal="true" aria-labelledby="deviceLockTitle" hidden>
-    <form id="deviceUnlockForm" class="device-lock-card">
-      <div class="brand-mark">n</div><div class="eyebrow">PRIVATE DEVICE</div><h1 id="deviceLockTitle">NEST 화면이 잠겼어요</h1>
-      <p>기기 잠금 암호를 입력해 계속하세요. 암호는 이 기기에 저장되지 않습니다.</p>
-      <label for="deviceLockPassword">잠금 암호</label><input id="deviceLockPassword" type="password" autocomplete="current-password" required>
-      <button class="button primary" type="submit">잠금 해제</button><span id="deviceLockError" role="status"></span>
-    </form>
-  </section>
   <dialog id="backupPassphraseDialog" class="import-dialog backup-passphrase-dialog" aria-labelledby="backupPassphraseTitle">
     <form id="backupPassphraseForm">
       <div class="eyebrow">PRIVATE BACKUP</div><h2 id="backupPassphraseTitle">백업 암호</h2>
@@ -123,11 +124,6 @@
       <div class="filter-actions"><button class="button secondary" id="backupPassphraseCancel" type="button">취소</button><button class="button primary" id="backupPassphraseSubmit" type="submit">계속</button></div>
     </form>
   </dialog>
-  <script src="./jszip.min.js"></script>
-  <script src="./tesseract/tesseract.min.js"></script>
-  <script src="./app.js"></script>
-  <script src="./money-tools.js"></script>
-  <script src="./device-lock.js?v=20261213-security2"></script>
-  <script type="module" src="./firebase-connect.js?v=20261213-security2"></script>
+  <script type="module" src="./vault-bootstrap.js?v=20261213-vault1"></script>
 </body>
 </html>
